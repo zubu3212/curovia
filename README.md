@@ -47,9 +47,10 @@ Open [Curovia](http://localhost:5173). The backend listens on port 8085 and the 
 Run `npm run build` in `frontend`, `mvn test` in `backend`, and `python -m pytest -q` in `ai-service`.
 
 Prescription uploads and local database exports are excluded from version control.
-<img width="938" height="735" alt="image" src="https://github.com/user-attachments/assets/08c1a70f-4e33-42df-9ab3-c80ec8aa4d28" />
 
-<img width="956" height="707" alt="image" src="https://github.com/user-attachments/assets/0516fc38-ac3a-4e65-a636-3cc7ed367a69" />
+
+
+<img width="1393" height="857" alt="image" src="https://github.com/user-attachments/assets/339b4538-c4f9-48fb-a11f-692016853d47" />
 
 <img width="946" height="812" alt="image" src="https://github.com/user-attachments/assets/6150636a-cd1c-4e52-abbf-41fe4a6dea7a" />
 
@@ -79,4 +80,3 @@ Prescription uploads and local database exports are excluded from version contro
 
 <img width="993" height="705" alt="image" src="https://github.com/user-attachments/assets/12fcd6ed-ec9e-45cb-acfa-51822a8a4cbb" />
 
-<img width="1393" height="857" alt="image" src="https://github.com/user-attachments/assets/339b4538-c4f9-48fb-a11f-692016853d47" />
