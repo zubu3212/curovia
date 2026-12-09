@@ -39,8 +39,18 @@ npm run dev
 
 Open [Curovia](http://localhost:5173). The backend listens on port 8085 and the [AI health endpoint](http://127.0.0.1:8000/health) listens on port 8000. Set `CUROVIA_JWT_SECRET` to a stable random secret of at least 32 bytes if sessions should survive backend restarts. See [model setup](ai-service/MODEL_HANDOFF.md) for OCR details.
 
+## Local admin setup
 
+1. Register a dedicated account with the username `local_admin` and a unique password of your choice.
+2. From your local database console, connect to the Curovia database and run:
 
+   ```sql
+   UPDATE users SET role = 'ADMIN' WHERE username = 'local_admin';
+   ```
+
+3. Sign out and back in using `local_admin` and the password you chose. Open [Admin dashboard](http://localhost:5173/admin).
+
+Keep the password in your password manager. Each installation creates its own admin account.
 
 ## Checks
 

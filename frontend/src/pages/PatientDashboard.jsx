@@ -35,15 +35,17 @@ export default function PatientDashboard() {
   const fetchDashboardData = async () => {
     try {
       setLoading(true);
-      const planRes = await client.get('/api/plans/active');
-      if (planRes.success && planRes.data) {
-        setActivePlan(planRes.data.plan);
-        setTasks((planRes.data.tasks || []).filter((task) => task.service?.id));
+      const [plan, medications] = await Promise.allSettled([
+        client.get('/api/plans/active'),
+        client.get('/api/medications'),
+      ]);
+      if (plan.status === 'fulfilled' && plan.value.success && plan.value.data) {
+        setActivePlan(plan.value.data.plan);
+        setTasks((plan.value.data.tasks || []).filter((task) => task.service?.id));
       }
 
-      const medRes = await client.get('/api/medications');
-      if (medRes.success && medRes.data) {
-        setMedications(medRes.data);
+      if (medications.status === 'fulfilled' && medications.value.success && medications.value.data) {
+        setMedications(medications.value.data);
       }
     } catch (e) {
       console.error('Failed to load dashboard data', e);

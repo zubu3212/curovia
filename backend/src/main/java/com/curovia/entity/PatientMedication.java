@@ -1,6 +1,6 @@
 package com.curovia.entity;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -15,12 +15,12 @@ public class PatientMedication {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "patient_id", nullable = false)
-    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler", "passwordHash", "authorities"})
+    @JsonIgnore
     private User patient;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "prescription_id")
-    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler", "rawOcrText"})
+    @JsonIgnore
     private PrescriptionDocument prescription;
 
     @Column(name = "medicine_name", nullable = false, length = 150)

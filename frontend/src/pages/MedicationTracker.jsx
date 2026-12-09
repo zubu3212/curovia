@@ -25,6 +25,7 @@ export default function MedicationTracker() {
   const reminderSettings = useMedicationReminders();
   const [medications, setMedications] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [updatingId, setUpdatingId] = useState(null);
   const [showAddModal, setShowAddModal] = useState(false);
   const [searchParams] = useSearchParams();
@@ -45,7 +46,7 @@ export default function MedicationTracker() {
 
         const response = await client.get(`/api/prescriptions/${encodeURIComponent(documentId)}/instructions`);
         const hasConfirmedTest = Array.isArray(response.data) && response.data.some((item) =>
-          item.itemType === 'DIAGNOSTIC_TEST' && ['CONFIRMED', 'EDITED'].includes(item.status)
+          item.itemType === 'DIAGNOSTIC_TEST' && ['CONFIRMED', 'EDITED'].includes(item.confirmationStatus)
         );
         if (active && hasConfirmedTest) setTestDestination(documentId);
       } catch {
@@ -73,13 +74,14 @@ export default function MedicationTracker() {
   const fetchMedications = async () => {
     try {
       setLoading(true);
+      setLoadFailed(false);
       const res = await client.get('/api/medications');
       if (res.success && res.data) {
         setMedications(res.data);
         reminderSettings?.syncMedications(res.data);
       }
     } catch (e) {
-      console.error('Failed to load medications', e);
+      setLoadFailed(true);
     } finally {
       setLoading(false);
     }
@@ -264,7 +266,16 @@ export default function MedicationTracker() {
           <span className="text-xs text-slate-400 font-medium">{t("আজকের তারিখ:", "Today’s date:")}{" "}{new Date().toLocaleDateString(t("bn-BD", "en-BD"))}</span>
         </div>
 
-        {medications.length === 0 ? (
+        {loadFailed ? (
+          <div role="alert" className="rounded-xl border p-4">
+            {t('ওষুধের তালিকা লোড করা যায়নি।', 'Could not load medications.')}
+            <button type="button" className="ml-3 underline" onClick={fetchMedications}>
+              {t('আবার চেষ্টা করুন', 'Retry')}
+            </button>
+          </div>
+        ) : loading ? (
+          <p role="status">{t('ওষুধের তালিকা লোড হচ্ছে…', 'Loading medications…')}</p>
+        ) : medications.length === 0 ? (
           <div className="bg-white rounded-3xl border border-slate-200 p-10 text-center shadow-xs">
             <Pill className="w-10 h-10 text-slate-300 mx-auto mb-3" />
             <h4 className="font-bold text-slate-800 text-sm">{t("কোনো প্রেসক্রাইবড ঔষধ পাওয়া যায়নি", "No medications yet")}</h4>

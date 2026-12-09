@@ -166,7 +166,10 @@ export default function CarePlanDashboard() {
       {docId && <PrescriptionMedicineList key={docId} documentId={docId} />}
 
       {needsTest && docId && (
-        <div className="flex justify-end">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-slate-600">
+            {t('এই প্রেসক্রিপশনে নিশ্চিত করা কোনো ডায়াগনস্টিক টেস্ট নেই। কেয়ার প্ল্যান তৈরি করতে একটি নিশ্চিত টেস্ট প্রয়োজন।', 'This prescription has no confirmed diagnostic tests. A confirmed test is required to create a care plan.')}
+          </p>
           <Link to={`/medications?docId=${encodeURIComponent(docId)}`} className="inline-flex items-center gap-1.5 rounded-lg bg-teal-700 px-3 py-2 text-xs font-semibold text-white hover:bg-teal-800">
             {t('ওষুধের সময়সূচি দেখুন', 'View medication schedule')}
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
