@@ -39,8 +39,44 @@ npm run dev
 
 Open [Curovia](http://localhost:5173). The backend listens on port 8085 and the [AI health endpoint](http://127.0.0.1:8000/health) listens on port 8000. Set `CUROVIA_JWT_SECRET` to a stable random secret of at least 32 bytes if sessions should survive backend restarts. See [model setup](ai-service/MODEL_HANDOFF.md) for OCR details.
 
+
+
+
 ## Checks
 
 Run `npm run build` in `frontend`, `mvn test` in `backend`, and `python -m pytest -q` in `ai-service`.
 
 Prescription uploads and local database exports are excluded from version control.
+<img width="938" height="735" alt="image" src="https://github.com/user-attachments/assets/08c1a70f-4e33-42df-9ab3-c80ec8aa4d28" />
+
+<img width="956" height="707" alt="image" src="https://github.com/user-attachments/assets/0516fc38-ac3a-4e65-a636-3cc7ed367a69" />
+
+<img width="946" height="812" alt="image" src="https://github.com/user-attachments/assets/6150636a-cd1c-4e52-abbf-41fe4a6dea7a" />
+
+<img width="1917" height="873" alt="image" src="https://github.com/user-attachments/assets/fd53ea3e-4900-4193-b00c-6abacb8b2390" />
+
+<img width="1915" height="786" alt="image" src="https://github.com/user-attachments/assets/dac07c58-bde6-4ad6-ba4b-618b21389493" />
+
+<img width="1497" height="783" alt="image" src="https://github.com/user-attachments/assets/a80fa1a1-d0d8-4dbb-b902-ce849a240c96" />
+
+<img width="1121" height="580" alt="image" src="https://github.com/user-attachments/assets/5e6975c5-2253-4c5a-890c-38bcc4c3152b" />
+
+<img width="1518" height="776" alt="image" src="https://github.com/user-attachments/assets/42ec41ae-1225-4f17-bc46-74109652360d" />
+
+<img width="1558" height="782" alt="image" src="https://github.com/user-attachments/assets/c9f65ccf-3994-48eb-8a6a-337641b74163" />
+
+<img width="1252" height="573" alt="image" src="https://github.com/user-attachments/assets/39cdff16-2142-407d-a9de-ae6f28587654" />
+
+<img width="1895" height="847" alt="image" src="https://github.com/user-attachments/assets/92d11c3b-16ed-4357-b020-34ad2e452224" />
+
+<img width="1911" height="862" alt="image" src="https://github.com/user-attachments/assets/89e91e00-9047-45d5-9c09-f41a379982a2" />
+
+<img width="1507" height="662" alt="image" src="https://github.com/user-attachments/assets/3e256d8a-5038-4f6f-aa15-ee90e0d167a9" />
+
+<img width="1917" height="862" alt="image" src="https://github.com/user-attachments/assets/cec544be-dba3-46b4-81ab-dcae5948a179" />
+
+<img width="1902" height="880" alt="image" src="https://github.com/user-attachments/assets/e15aba86-1724-416c-bb54-0a185d4da1bb" />
+
+<img width="993" height="705" alt="image" src="https://github.com/user-attachments/assets/12fcd6ed-ec9e-45cb-acfa-51822a8a4cbb" />
+
+<img width="1393" height="857" alt="image" src="https://github.com/user-attachments/assets/339b4538-c4f9-48fb-a11f-692016853d47" />
