@@ -1,0 +1,13 @@
+{
+  "label": "medicine region",
+  "iou_threshold": 0.5,
+  "confidence_threshold": 0.2,
+  "training_photos": 134,
+  "validation_photos": 33,
+  "test_photos": 33,
+  "test": {
+    "precision": 0.16804407713498623,
+    "recall": 0.3546511627906977,
+    "f1": 0.2280373831775701
+  }
+}

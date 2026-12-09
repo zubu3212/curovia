@@ -1,0 +1,107 @@
+.care-workspace-main > div {
+  min-inline-size: 0;
+}
+:is(.care-workspace, .care-auth) :is(h1, h2, h3, h4, p, label) {
+  overflow-wrap: anywhere;
+}
+:is(.care-workspace, .care-auth) :is(input, textarea, select) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.care-sidebar {
+  width: min(16rem, calc(100vw - 2.5rem));
+}
+.care-dialog-overlay {
+  --dialog-padding: clamp(.65rem, 2.5vw, 1rem);
+  padding: var(--dialog-padding);
+}
+.care-dialog-panel {
+  min-inline-size: 0;
+  max-block-size: calc(100vh - var(--dialog-padding) * 2);
+  max-block-size: calc(100dvh - var(--dialog-padding) * 2);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scroll-padding-block: .75rem;
+}
+.care-chat-panel {
+  block-size: min(85vh, 41rem);
+  block-size: min(85dvh, 41rem);
+}
+.care-chat-entry {
+  padding-bottom: max(.875rem, env(safe-area-inset-bottom));
+}
+.care-chat-entry input { min-width: 0; }
+
+.care-table-container {
+  container: admin-table / inline-size;
+  position: relative;
+}
+.care-table-value { display: contents; }
+.care-mobile-cell-label { display: none; }
+.care-adaptive-table td.space-x-2 .care-table-value button + button { margin-inline-start: .5rem; }
+
+@container admin-table (max-width: 700px) {
+  .care-adaptive-table,
+  .care-adaptive-table tbody { display: block; }
+  .care-adaptive-table thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .care-adaptive-table tbody > tr {
+    display: block;
+    margin-block-end: .65rem;
+    border: 1px solid #d6e5eb;
+    border-radius: .8rem;
+    padding: .35rem .75rem;
+    background: var(--care-surface);
+  }
+  [data-theme="dark"] .care-adaptive-table tbody > tr {
+    border-color: var(--night-border);
+  }
+  .care-adaptive-table tbody > tr > td {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+    align-items: baseline;
+    gap: .55rem;
+    max-inline-size: none;
+    padding: .45rem 0;
+    text-align: start;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .care-adaptive-table tbody > tr > td + td {
+    border-block-start: 1px solid #d6e5eb;
+  }
+  [data-theme="dark"] .care-adaptive-table tbody > tr > td + td {
+    border-color: var(--night-border);
+  }
+  .care-mobile-cell-label {
+    display: block;
+    color: #415a67;
+    font-weight: 600;
+  }
+  [data-theme="dark"] .care-mobile-cell-label { color: var(--night-muted); }
+  .care-table-value { display: block; min-inline-size: 0; }
+  .care-adaptive-table .care-table-value button { min-height: 2.5rem; min-width: 2.5rem; }
+}
+
+@media (max-width: 639px) {
+  .care-dialog-panel { padding: 1rem; }
+  .care-chat-panel {
+    block-size: 92vh;
+    block-size: 92dvh;
+  }
+  .care-chat-prompts { max-block-size: 6rem; overflow-y: auto; }
+  :is(.care-workspace, .care-auth) :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), textarea, select) {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 360px) {
+  .care-toolbar .care-brand svg { display: block; }
+  .care-toolbar .care-brand-name { display: none; }
+  .care-toolbar-start { flex-shrink: 0; }
+}

@@ -1,0 +1,199 @@
+{
+  "model": "Orus-OCR V0",
+  "base_checkpoint_sha256": "e126f09309efce14dab9de0d7275051984308d0fe00cc28b14fab892296c60c4",
+  "dataset": {
+    "test": {
+      "samples": 744,
+      "duplicates_skipped": 32,
+      "conflicts_skipped": 4,
+      "too_short_skipped": 0,
+      "scripts": {
+        "bangla": 0,
+        "english": 744,
+        "mixed": 0,
+        "other": 0
+      }
+    },
+    "validation": {
+      "samples": 756,
+      "duplicates_skipped": 24,
+      "conflicts_skipped": 0,
+      "too_short_skipped": 0,
+      "scripts": {
+        "bangla": 0,
+        "english": 756,
+        "mixed": 0,
+        "other": 0
+      }
+    },
+    "train": {
+      "samples": 2903,
+      "duplicates_skipped": 215,
+      "conflicts_skipped": 2,
+      "too_short_skipped": 0,
+      "scripts": {
+        "bangla": 0,
+        "english": 2903,
+        "mixed": 0,
+        "other": 0
+      }
+    }
+  },
+  "training_seconds": 36.992829800001346,
+  "best_epoch": 6,
+  "settings": {
+    "optimizer": "AdamW",
+    "weight_decay": 0.01,
+    "loss": "CTC",
+    "initial_lr": 0.0001,
+    "batch_size": 32,
+    "max_epochs": 6,
+    "early_stop_patience": 2,
+    "threads": 4,
+    "seed": 42,
+    "trainable_layers": "last two convolutional blocks and CTC head"
+  },
+  "baseline_validation": {
+    "loss": 0.4290705881421528,
+    "overall": {
+      "samples": 756,
+      "cer": 0.09250732524068649,
+      "wer": 0.3002610966057441,
+      "exact_accuracy": 0.7037037037037037
+    },
+    "bangla": {
+      "samples": 0,
+      "cer": null,
+      "wer": null,
+      "exact_accuracy": null
+    },
+    "english": {
+      "samples": 756,
+      "cer": 0.09250732524068649,
+      "wer": 0.3002610966057441,
+      "exact_accuracy": 0.7037037037037037
+    },
+    "mixed": {
+      "samples": 0,
+      "cer": null,
+      "wer": null,
+      "exact_accuracy": null
+    },
+    "other": {
+      "samples": 0,
+      "cer": null,
+      "wer": null,
+      "exact_accuracy": null
+    }
+  },
+  "pretrained_test": {
+    "loss": 0.5515016147526361,
+    "overall": {
+      "samples": 744,
+      "cer": 0.09732256693582661,
+      "wer": 0.3010610079575597,
+      "exact_accuracy": 0.7123655913978495
+    },
+    "bangla": {
+      "samples": 0,
+      "cer": null,
+      "wer": null,
+      "exact_accuracy": null
+    },
+    "english": {
+      "samples": 744,
+      "cer": 0.09732256693582661,
+      "wer": 0.3010610079575597,
+      "exact_accuracy": 0.7123655913978495
+    },
+    "mixed": {
+      "samples": 0,
+      "cer": null,
+      "wer": null,
+      "exact_accuracy": null
+    },
+    "other": {
+      "samples": 0,
+      "cer": null,
+      "wer": null,
+      "exact_accuracy": null
+    }
+  },
+  "fine_tuned_test": {
+    "loss": 0.5210929689227893,
+    "overall": {
+      "samples": 744,
+      "cer": 0.0762855928601785,
+      "wer": 0.2493368700265252,
+      "exact_accuracy": 0.7553763440860215
+    },
+    "bangla": {
+      "samples": 0,
+      "cer": null,
+      "wer": null,
+      "exact_accuracy": null
+    },
+    "english": {
+      "samples": 744,
+      "cer": 0.0762855928601785,
+      "wer": 0.2493368700265252,
+      "exact_accuracy": 0.7553763440860215
+    },
+    "mixed": {
+      "samples": 0,
+      "cer": null,
+      "wer": null,
+      "exact_accuracy": null
+    },
+    "other": {
+      "samples": 0,
+      "cer": null,
+      "wer": null,
+      "exact_accuracy": null
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.1343489786570868,
+      "validation_loss": 0.3890212143539752,
+      "validation_cer": 0.08601925491837589,
+      "lr": 0.0001
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.09550462329013981,
+      "validation_loss": 0.37714344515371573,
+      "validation_cer": 0.08015906236919212,
+      "lr": 0.0001
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.0761090944624752,
+      "validation_loss": 0.37132785843793675,
+      "validation_cer": 0.07974047718710757,
+      "lr": 0.0001
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.06248852012591078,
+      "validation_loss": 0.36645284027018876,
+      "validation_cer": 0.0757639179573043,
+      "lr": 0.0001
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.052464312868326896,
+      "validation_loss": 0.3624197459094739,
+      "validation_cer": 0.07513604018417748,
+      "lr": 0.0001
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.044615181856552895,
+      "validation_loss": 0.3620170143546251,
+      "validation_cer": 0.07367099204688154,
+      "lr": 0.0001
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "task": "Known medicine names in pre-cropped word images",
+  "classes": 78,
+  "training_samples": 2947,
+  "validation_samples": 744,
+  "test_samples": 715,
+  "validation_accuracy": 0.8481182795698925,
+  "test_accuracy": 0.7678321678321678
+}

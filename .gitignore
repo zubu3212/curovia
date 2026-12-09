@@ -1,0 +1,19 @@
+.runlogs/
+.vscode/
+.github/modernize/
+**/node_modules/
+**/dist/
+**/target/
+**/__pycache__/
+**/.pytest_cache/
+**/.venv/
+**/.env
+**/.env.*
+!**/.env.example
+*.log
+/backend/data/
+/backend/uploads/
+/database/
+/ai-service/data/
+/ai-service/models/curovia-handoff/
+/picture project.zip
