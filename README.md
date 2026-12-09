@@ -2,6 +2,18 @@
 
 Curovia is a Bangla and English healthcare planning app. It helps users review information extracted from prescriptions, compare diagnostic providers and prices, track care tasks and medication reminders, and share care plans with family members.
 
+## Frontend tour
+
+| Screen | What you can do |
+| --- | --- |
+| Patient dashboard | See your active care plan and medication status at a glance. |
+| Prescription upload and review | Upload a prescription, review extracted items, and confirm or correct them before planning. |
+| Provider search and price comparison | Browse diagnostic centers and compare listed prices for a selected service. |
+| Care plan and task tracking | Generate a plan, activate it, and track scheduled tasks. |
+| Medication tracker | Record medications, track doses, and configure reminders. |
+| Family sharing | Grant or revoke another account’s access to your care plan. |
+| Admin dashboard | Manage providers, services, and prices, and review user accounts. |
+
 ## Run locally
 
 Install Node.js, Java 25, Maven, Python, and a MySQL-compatible database. Start the database on port 3306. The backend defaults to the local XAMPP configuration. Override `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, and `SPRING_DATASOURCE_PASSWORD` for your setup. Hibernate creates or updates the schema. Load your own provider and pricing data to populate the comparison screens.
